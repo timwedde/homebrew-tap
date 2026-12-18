@@ -5,10 +5,19 @@ class Kestrel < Formula
 
   depends_on "cmake" => :build
   depends_on "rust" => :build
+  depends_on "node"
   depends_on :macos
 
   def install
     system "cargo", "install", *std_cargo_args, "--bins"
+
+    raycast = share/"kestrel/raycast"
+    cd "integrations/raycast" do
+      raycast.install "assets", "src", "package.json", "package-lock.json", "tsconfig.json"
+    end
+    cd raycast do
+      system "npm", "ci", "--include=dev", "--ignore-scripts", "--no-audit", "--no-fund"
+    end
   end
 
   service do
