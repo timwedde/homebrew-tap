@@ -15,6 +15,10 @@ kestrel status
 
 The service runs as root at boot. Run the CLI as a local Mac administrator. Repeat `kestrel add` with a different name for each network.
 
+### Raycast
+
+Open Raycast and run `kestrel raycast install` once without sudo. The extension updates automatically with Kestrel. Check its status with `kestrel raycast status`.
+
 ### Update
 
 ```sh
