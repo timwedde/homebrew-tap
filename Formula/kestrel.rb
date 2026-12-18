@@ -1,15 +1,26 @@
 class Kestrel < Formula
   desc "Tailscale client and system daemon for macOS"
   homepage "https://github.com/timwedde/kestrel"
-  head "https://github.com/timwedde/kestrel.git", branch: "master"
+  url "https://github.com/timwedde/kestrel/releases/download/v0.1.0/kestrel-0.1.0-aarch64-apple-darwin.tar.gz"
+  version "0.1.0"
+  sha256 "673f2d17ea31f4216c85e05012ebe21f1ce45747b5baf3043c40fe4cd98e8f38"
 
-  depends_on "cmake" => :build
-  depends_on "rust" => :build
   depends_on "node"
-  depends_on :macos
+  depends_on arch: :arm64
+  depends_on macos: :ventura
+
+  head do
+    url "https://github.com/timwedde/kestrel.git", branch: "master"
+    depends_on "cmake" => :build
+    depends_on "rust" => :build
+  end
 
   def install
-    system "cargo", "install", *std_cargo_args, "--bins"
+    if build.head?
+      system "cargo", "install", *std_cargo_args, "--bins"
+    else
+      bin.install "kestrel", "kestreld"
+    end
 
     raycast = share/"kestrel/raycast"
     cd "integrations/raycast" do
@@ -27,6 +38,7 @@ class Kestrel < Formula
   end
 
   test do
-    assert_match "kestrel", shell_output("#{bin}/kestrel --version")
+    assert_match "kestrel ", shell_output("#{bin}/kestrel --version")
+    assert_match "kestreld ", shell_output("#{bin}/kestreld --version")
   end
 end
