@@ -1,9 +1,9 @@
 class Kestrel < Formula
   desc "Tailscale client and system daemon for macOS"
   homepage "https://github.com/bloomkin/kestrel"
-  url "https://github.com/bloomkin/kestrel/releases/download/v0.1.5/kestrel-0.1.5-aarch64-apple-darwin.tar.gz"
-  version "0.1.5"
-  sha256 "55e5d5d26726a97dff12e53c2ac818b1d48d2934d0a5455c56182fd9d604199e"
+  url "https://github.com/bloomkin/kestrel/releases/download/v0.1.6/kestrel-0.1.6-aarch64-apple-darwin.tar.gz"
+  version "0.1.6"
+  sha256 "af31371b54d59df30c7a2c9bd9e83e68c4f05dadf3ef787fac3b6d2f442daec3"
 
   depends_on "node"
   depends_on arch: :arm64
